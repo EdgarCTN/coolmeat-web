@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolMeat Thermal AI | Descarga para Android</title>
+<meta name="description" content="App Android que estima la temperatura y la fase térmica de la carne de res a partir de una imagen térmica.">
+<meta name="theme-color" content="#F2F5F7">
+<meta property="og:title" content="CoolMeat Thermal AI">
+<meta property="og:description" content="Estima la temperatura de la carne de res a partir de una imagen térmica. Descarga para Android.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrap">
+<header class="top"><img src="favicon.svg" alt="" width="36" height="36"><span>CoolMeat Thermal AI</span></header>
+
+<main id="contenido">
+<section class="hero">
+  <div>
+    <h1>La temperatura de la carne, a partir de una imagen térmica</h1>
+    <p class="lead">Toma o elige un termograma y la app estima la temperatura y la fase de congelación de la carne de res.</p>
+    <a class="btn" id="descargar" href="#instalar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      Descargar para Android
+    </a>
+    <p class="meta" id="meta">Archivo APK, solo para Android.</p>
+  </div>
+  <figure class="chart">
+    <svg viewBox="0 0 720 380" role="img" aria-labelledby="ct cd">
+<title id="ct">Curva de referencia de enfriamiento</title>
+<desc id="cd">La temperatura media baja de 22,9 °C a los 0 minutos hasta 1,8 °C a los 30 minutos, cruza los 0 °C cerca de los 40 minutos y llega a menos 4,9 °C a los 165 minutos.</desc>
+<defs><linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="326"><stop offset="0" stop-color="#F98C0A"/><stop offset=".35" stop-color="#DD513A"/><stop offset=".7" stop-color="#A52C60"/><stop offset="1" stop-color="#57106E"/></linearGradient></defs>
+<g class="grid"><line x1="52" x2="704" y1="79.2" y2="79.2"/><line x1="52" x2="704" y1="178.0" y2="178.0"/><line x1="52" x2="704" y1="326.1" y2="326.1"/></g>
+<g class="zero"><line x1="52" x2="704" y1="276.8" y2="276.8"/></g>
+<g class="axis"><text x="42" y="83.2" text-anchor="end">20 °C</text><text x="42" y="182.0" text-anchor="end">10 °C</text><text x="42" y="280.8" text-anchor="end">0 °C</text><text x="42" y="330.1" text-anchor="end">-5 °C</text><text x="52.0" y="362" text-anchor="middle">0</text><text x="170.5" y="362" text-anchor="middle">30</text><text x="289.1" y="362" text-anchor="middle">60</text><text x="407.6" y="362" text-anchor="middle">90</text><text x="526.2" y="362" text-anchor="middle">120</text><text x="644.7" y="362" text-anchor="middle">150</text><text x="378" y="378" text-anchor="middle">minutos desde el inicio del ensayo</text></g>
+<path class="curve" d="M52.0 50.3 L111.3 203.4 L170.5 258.6 L229.8 289.4 L289.1 296.4 L348.4 300.7 L407.6 305.5 L466.9 309.4 L526.2 312.9 L585.5 315.3 L644.7 319.9 L704.0 324.7"/><circle class="pt" cx="52.0" cy="50.3" r="4.5"/><circle class="pt" cx="111.3" cy="203.4" r="4.5"/><circle class="pt" cx="170.5" cy="258.6" r="4.5"/><circle class="pt" cx="229.8" cy="289.4" r="4.5"/><circle class="pt" cx="289.1" cy="296.4" r="4.5"/><circle class="pt" cx="348.4" cy="300.7" r="4.5"/><circle class="pt" cx="407.6" cy="305.5" r="4.5"/><circle class="pt" cx="466.9" cy="309.4" r="4.5"/><circle class="pt" cx="526.2" cy="312.9" r="4.5"/><circle class="pt" cx="585.5" cy="315.3" r="4.5"/><circle class="pt" cx="644.7" cy="319.9" r="4.5"/><circle class="pt" cx="704.0" cy="324.7" r="4.5"/>
+<text class="note-t" x="66.0" y="55.3">22,9 °C</text>
+<text class="note-t" x="696.0" y="310.7" text-anchor="end">−4,9 °C</text>
+</svg>
+    <figcaption>Así se enfría la carne en el ensayo con el que se entrenó el modelo: temperatura media de 249 termogramas, medida cada 15 minutos. La app muestra una curva como esta para cada análisis.</figcaption>
+  </figure>
+</section>
+
+<section class="block" id="funciones">
+  <h2>Qué hace la app</h2>
+  <dl>
+    <dt>Estima a partir de una foto</dt>
+    <dd>Elige un termograma de la galería o tómalo con la cámara. En segundos obtienes la temperatura estimada y la fase térmica: ambiente, refrigeración, congelación inicial o congelación profunda.</dd>
+    <dt>Muestra la curva de congelación</dt>
+    <dd>Cada resultado incluye la curva de referencia, para ver en qué punto del proceso está la pieza.</dd>
+    <dt>Guarda el historial y funciona sin conexión</dt>
+    <dd>Los análisis quedan en el teléfono y se sincronizan con el servidor cuando vuelve la conexión. Los resultados vienen firmados por el servidor, así se puede comprobar que no fueron alterados.</dd>
+    <dt>Genera informes en PDF</dt>
+    <dd>Cualquier resultado se puede exportar como informe para compartirlo o archivarlo.</dd>
+  </dl>
+</section>
+
+<section class="block" id="precision">
+  <h2>Qué tan preciso es</h2>
+  <div>
+    <table>
+      <tbody>
+        <tr><th scope="row">Error medio absoluto</th><td>1,81 °C</td></tr>
+        <tr><th scope="row">Intervalo de referencia</th><td>±2,05 °C</td></tr>
+        <tr><th scope="row">R²</th><td>0,644</td></tr>
+        <tr><th scope="row">Datos de entrenamiento</th><td>249 termogramas FLIR</td></tr>
+      </tbody>
+    </table>
+    <p>Las cifras salen de una validación cruzada y describen al modelo en conjunto, no una imagen individual. El modelo (SqueezeNet 1.1) se entrenó con un único ensayo de 165 minutos, de modo que sirve como estimación de apoyo y no reemplaza una medición con sensor.</p>
+  </div>
+</section>
+
+<section class="block" id="instalar">
+  <h2>Cómo instalarla</h2>
+  <div>
+    <ol class="steps">
+      <li>Pulsa «Descargar para Android» desde tu teléfono y espera a que termine el archivo.</li>
+      <li>Abre el archivo descargado. Si Android lo pide, permite instalar apps desde tu navegador, en el mismo aviso.</li>
+      <li>Si Play Protect muestra una advertencia, elige «Instalar de todos modos». Aparece porque la app no se distribuye por Google Play.</li>
+      <li>Abre CoolMeat e inicia sesión con tu cuenta.</li>
+    </ol>
+    <p class="aside">La primera vez que la abras, o tras un rato sin usarla, el servidor puede tardar hasta un par de minutos en responder. La app lo indica en pantalla y reintenta sola.</p>
+  </div>
+</section>
+</main>
+
+<footer><span>CoolMeat Thermal AI</span><span id="version"></span></footer>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
