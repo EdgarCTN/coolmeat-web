@@ -1,32 +1,45 @@
-# Página de descarga de CoolMeat Thermal AI
+# CoolMeat Thermal AI
 
-Sitio estático (HTML, CSS y JS, sin compilación) para repartir el APK de Android desde GitHub Pages.
+Estima la temperatura y la fase térmica de la carne de res a partir de una imagen térmica.
 
-## Estructura
+**[Descargar para Android](https://github.com/EdgarCTN/coolmeat-web/releases/latest)** &nbsp;|&nbsp; **[Ver la página del proyecto](https://edgarctn.github.io/coolmeat-web/)**
 
-| Archivo | Para qué sirve |
+<p align="center">
+  <img src="assets/app-estimador.jpg" alt="Estimador" width="220">
+  <img src="assets/app-resultado.jpg" alt="Resultado" width="220">
+  <img src="assets/app-curva.jpg" alt="Curva de congelación" width="220">
+</p>
+
+## Qué hace
+
+- **Estima a partir de una foto.** Elige un termograma de la galería o tómalo con la cámara y obtén la temperatura estimada y la fase térmica.
+- **Muestra la curva de congelación** de referencia, para ver en qué punto del proceso está la pieza.
+- **Guarda el historial y funciona sin conexión.** Los análisis se sincronizan con el servidor cuando vuelve la conexión.
+- **Resultados firmados** por el servidor, para comprobar que no fueron alterados.
+- **Informes en PDF** para compartir o archivar cualquier resultado.
+
+## Fases térmicas
+
+| Fase | Rango |
 |---|---|
-| `index.html` | Contenido de la página |
-| `styles.css` | Diseño (modo claro y oscuro automáticos) |
-| `app.js` | Lee la última Release de GitHub y actualiza el botón, la versión, el peso y la fecha |
-| `config.js` | **Único archivo de configuración**: `usuario/repositorio` donde está la Release |
-| `assets/` | Termogramas de ejemplo de la app e imagen para compartir en redes (`og-image.png`) |
-| `favicon.svg` | Icono del sitio |
-| `.nojekyll` | Evita que GitHub Pages procese el sitio con Jekyll |
+| Ambiente | más de 10 °C |
+| Refrigeración | de 2 a 10 °C |
+| Congelación inicial | de -2 a 2 °C |
+| Congelación profunda | menos de -2 °C |
 
-## Publicar
+## Precisión
 
-1. Sube todo el contenido de esta carpeta a la raíz del repositorio (incluido `.nojekyll`).
-2. En el repositorio: **Releases > Draft a new release**. Tag `v1.0.0`, adjunta el APK y publica.
-   - El APK puede tener cualquier nombre que termine en `.apk`. Si la API de GitHub falla, la página usa de respaldo `releases/latest/download/coolmeat.apk`, así que lo más seguro es llamarlo `coolmeat.apk`.
-3. Revisa que `config.js` tenga tu usuario y repositorio reales.
-4. **Settings > Pages**: Source «Deploy from a branch», rama `main`, carpeta `/ (root)`.
-5. En uno o dos minutos la página queda en `https://edgarctn.github.io/coolmeat-web/`.
+| Métrica | Valor |
+|---|---|
+| Error medio absoluto | 1,81 °C |
+| Intervalo de referencia | ±2,05 °C |
+| R² | 0,644 |
+| Datos de entrenamiento | 249 termogramas FLIR |
 
-## Actualizar la app
+Cifras de validación cruzada: describen al modelo en conjunto, no una imagen individual. El modelo (SqueezeNet 1.1) se entrenó con un único ensayo de 165 minutos, de modo que sirve como estimación de apoyo y no reemplaza una medición con sensor.
 
-Crea una Release nueva con el APK nuevo. La página toma sola la última versión, su peso y su fecha. No hay que tocar nada más.
+## Instalación
 
-## Ver la página en tu PC
+La app se distribuye como archivo APK, solo para Android. Descárgalo desde la [última versión](https://github.com/EdgarCTN/coolmeat-web/releases/latest). Si Play Protect muestra una advertencia, elige «Instalar de todos modos»: aparece porque la app no se distribuye por Google Play.
 
-Desde esta carpeta ejecuta `python3 -m http.server 8000` y entra a http://localhost:8000. (Con doble clic en `index.html` también se ve, pero sin datos de la Release.)
+La primera vez que la abras, o tras un rato sin usarla, el servidor puede tardar hasta un par de minutos en responder. La app lo indica en pantalla y reintenta sola.

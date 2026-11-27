@@ -15,21 +15,6 @@
     Array.prototype.forEach.call(downloads, function (a) { a.href = url; });
   }
 
-  // La curva se dibuja cuando entra en pantalla (una sola vez).
-  var chart = document.querySelector("figure.chart");
-  if (chart) {
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { chart.classList.add("in"); io.disconnect(); }
-        });
-      }, { threshold: 0.35 });
-      io.observe(chart);
-    } else {
-      chart.classList.add("in");
-    }
-  }
-
   if (!repo || repo.indexOf("TU_USUARIO") === 0) {
     console.warn("CoolMeat: edita config.js y pon tu usuario/repositorio.");
     return;
